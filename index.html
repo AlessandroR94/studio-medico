@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="it" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dott.ssa Anna Tortora · Internista | Prenota la tua visita</title>
+  <meta name="description" content="Dott.ssa Anna Tortora, internista: chi sono, prestazioni e prenotazione online delle visite.">
+  <meta name="theme-color" content="#FAF8F4">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Anteprima quando il link viene condiviso (WhatsApp, Facebook...).
+       Quando il sito sarà online, scrivere qui l'indirizzo completo dell'immagine,
+       ad esempio https://www.tuosito.it/img/anteprima-social.png -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Dott.ssa Anna Tortora · Internista">
+  <meta property="og:description" content="Prenota la tua visita online in pochi passaggi.">
+  <meta property="og:image" content="img/anteprima-social.png">
+
+  <link rel="icon" type="image/png" sizes="192x192" href="img/icona-192.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <!-- I caratteri sono nella cartella fonts: il sito non contatta i server di Google -->
+  <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/stile.css">
+
+  <script>document.documentElement.className = 'js';</script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+  <!-- ================= INTESTAZIONE E MENU ================= -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="#inizio" aria-label="Studio Medico, torna all'inizio">
+        <img class="brand__logo" src="img/logo.png" alt="" width="452" height="446">
+        <span class="brand__text">
+          <span class="brand__name">Studio Medico</span><!-- DA PERSONALIZZARE -->
+          <span class="brand__sub">Dott.ssa Anna Tortora</span>
+        </span>
+      </a>
+
+      <!-- Sul telefono questo menu diventa la barra fissa in basso -->
+      <nav class="nav" aria-label="Sezioni del sito">
+        <a class="nav__link" href="#chi-sono" data-section="chi-sono">
+          <span class="nav__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20.2c.9-3.7 3.7-5.7 7.2-5.7s6.3 2 7.2 5.7"/></svg></span>
+          <span class="nav__label">Chi sono</span>
+        </a>
+        <a class="nav__link" href="#prestazioni" data-section="prestazioni">
+          <span class="nav__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3.5h2M13 3.5h2"/><path d="M6 3.5v5a4 4 0 0 0 8 0v-5"/><path d="M10 12.5v1.8a4.6 4.6 0 0 0 9.2 0V12"/><circle cx="19.2" cy="10.2" r="1.8"/></svg></span>
+          <span class="nav__label">Prestazioni</span>
+        </a>
+        <a class="nav__link" href="#prenotazioni" data-section="prenotazioni">
+          <span class="nav__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 14.8l2 2 4-4"/></svg></span>
+          <span class="nav__label">Prenotazioni</span>
+        </a>
+        <span class="nav__indicator" aria-hidden="true"></span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+
+    <!-- ================= APERTURA ================= -->
+    <section class="hero" id="inizio">
+      <div class="container hero__inner">
+        <div class="hero__emblem" id="emblema">
+          <div class="emblem">
+            <svg class="emblem__ecg" viewBox="0 0 600 120" aria-hidden="true" focusable="false">
+              <path class="ecg ecg--base" pathLength="1" d="M0 60H18q9-11 18 0H46l5 7 9-52 10 78 6-33H92q10-15 20 0H488q9-11 18 0H516l5 7 9-52 10 78 6-33H562q10-15 20 0H600"/>
+              <path class="ecg ecg--pulse" pathLength="1" d="M0 60H18q9-11 18 0H46l5 7 9-52 10 78 6-33H92q10-15 20 0H488q9-11 18 0H516l5 7 9-52 10 78 6-33H562q10-15 20 0H600"/>
+            </svg>
+            <div class="emblem__disc">
+              <span class="emblem__ring" aria-hidden="true"></span>
+              <span class="emblem__ring emblem__ring--outer" aria-hidden="true"></span>
+              <img src="img/logo.png" alt="Logo dello studio medico" width="452" height="446">
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__text">
+          <p class="eyebrow reveal">Studio medico</p>
+          <h1 class="hero__title reveal" style="--d:1">La tua salute,<br><em>con ascolto e attenzione.</em></h1>
+          <p class="hero__lead reveal" style="--d:2">Prenota la tua visita online in pochi passaggi, scegliendo giorno e orario tra quelli disponibili.</p>
+          <div class="hero__actions reveal" style="--d:3">
+            <a class="btn btn--primary" href="#prenotazioni">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+              Prenota una visita
+            </a>
+            <a class="btn btn--ghost" href="#prestazioni">Le prestazioni</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHI SONO ================= -->
+    <section class="section" id="chi-sono" aria-labelledby="titolo-chi-sono">
+      <div class="container about">
+        <!-- FOTO: img/foto-dottoressa.jpg è un ritaglio verticale (4:5) della foto originale, alleggerito per il web.
+             Per cambiarla basta sostituire quel file con un'altra foto verticale con le stesse proporzioni. -->
+        <div class="about__photo reveal">
+          <div class="about__frame">
+            <img class="about__img" src="img/foto-dottoressa.jpg" alt="La dott.ssa Anna Tortora nel suo studio" width="720" height="900" loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <div class="about__text">
+          <h2 class="section__title reveal" id="titolo-chi-sono">Chi sono</h2>
+          <p class="about__role reveal" style="--d:1">Dott.ssa Anna Tortora · Internista</p>
+          <!-- DA PERSONALIZZARE: sostituire il cartellino e i due paragrafi con la presentazione -->
+          <p class="placeholder-tag reveal" style="--d:1">Testo provvisorio</p>
+          <p class="reveal" style="--d:2">Qui verrà inserita la presentazione del medico: il percorso di studi, le specializzazioni e l'esperienza professionale.</p>
+          <p class="reveal" style="--d:3">Questo spazio può raccontare anche l'approccio alla cura e il rapporto con i pazienti.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRESTAZIONI ================= -->
+    <section class="section section--tint" id="prestazioni" aria-labelledby="titolo-prestazioni">
+      <div class="container">
+        <header class="section__head">
+          <h2 class="section__title reveal" id="titolo-prestazioni">Prestazioni</h2>
+          <!-- DA PERSONALIZZARE -->
+          <p class="placeholder-tag reveal" style="--d:1">Testo provvisorio</p>
+          <p class="section__lead reveal" style="--d:1">Qui verranno descritte le prestazioni offerte dallo studio.</p>
+        </header>
+
+        <!-- DA PERSONALIZZARE: una scheda <li> per ogni prestazione -->
+        <ul class="cards">
+          <li class="reveal" style="--d:0">
+            <article class="card">
+              <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3.5h2M13 3.5h2"/><path d="M6 3.5v5a4 4 0 0 0 8 0v-5"/><path d="M10 12.5v1.8a4.6 4.6 0 0 0 9.2 0V12"/><circle cx="19.2" cy="10.2" r="1.8"/></svg></span>
+              <h3 class="card__title">Nome prestazione</h3>
+              <p class="card__text">Breve descrizione della prestazione, da completare.</p>
+            </article>
+          </li>
+          <li class="reveal" style="--d:1">
+            <article class="card">
+              <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20z"/><path d="M4.8 12.5h3.4l1.6-2.6 2.6 5 1.6-2.4h5.2"/></svg></span>
+              <h3 class="card__title">Nome prestazione</h3>
+              <p class="card__text">Breve descrizione della prestazione, da completare.</p>
+            </article>
+          </li>
+          <li class="reveal" style="--d:2">
+            <article class="card">
+              <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2.2"/><path d="M9 4.5V3.4h6v1.1"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/></svg></span>
+              <h3 class="card__title">Nome prestazione</h3>
+              <p class="card__text">Breve descrizione della prestazione, da completare.</p>
+            </article>
+          </li>
+          <li class="reveal" style="--d:3">
+            <article class="card">
+              <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2l7 2.8v5.6c0 4.4-2.9 7.6-7 9.2-4.1-1.6-7-4.8-7-9.2V6z"/><path d="M12 9v6M9 12h6"/></svg></span>
+              <h3 class="card__title">Nome prestazione</h3>
+              <p class="card__text">Breve descrizione della prestazione, da completare.</p>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= PRENOTAZIONI ================= -->
+    <section class="section" id="prenotazioni" aria-labelledby="titolo-prenotazioni">
+      <div class="container">
+        <header class="section__head section__head--center">
+          <p class="eyebrow reveal">Online, in pochi minuti</p>
+          <h2 class="section__title reveal" style="--d:1" id="titolo-prenotazioni">Prenotazioni</h2>
+          <p class="section__lead reveal" style="--d:2">Le visite si prenotano online su MioDottore: scegli giorno e orario tra quelli disponibili nell'agenda della dottoressa.</p>
+        </header>
+
+        <ol class="steps">
+          <li class="reveal" style="--d:0">
+            <div class="step">
+              <span class="step__num">1</span>
+              <div>
+                <h3 class="step__title">Scegli giorno e orario</h3>
+                <p class="step__text">Con il pulsante qui sotto si apre l'agenda della dottoressa su MioDottore.</p>
+              </div>
+            </div>
+          </li>
+          <li class="reveal" style="--d:1">
+            <div class="step">
+              <span class="step__num">2</span>
+              <div>
+                <h3 class="step__title">Inserisci i tuoi dati</h3>
+                <p class="step__text">Bastano pochi dati per confermare la prenotazione.</p>
+              </div>
+            </div>
+          </li>
+          <li class="reveal" style="--d:2">
+            <div class="step">
+              <span class="step__num">3</span>
+              <div>
+                <h3 class="step__title">Ricevi la conferma</h3>
+                <p class="step__text">MioDottore ti conferma l'appuntamento e ti ricorda la visita con un messaggio.</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="cta reveal">
+          <svg class="cta__ecg" viewBox="0 0 600 120" aria-hidden="true" focusable="false"><path d="M0 60H18q9-11 18 0H46l5 7 9-52 10 78 6-33H92q10-15 20 0H488q9-11 18 0H516l5 7 9-52 10 78 6-33H562q10-15 20 0H600"/></svg>
+          <h3 class="cta__title">Prenota la tua visita</h3>
+          <p class="cta__text">Si apre l'agenda della dottoressa su MioDottore, con tutti gli orari disponibili.</p>
+          <!-- LINK DI MIODOTTORE: profilo pubblico della dottoressa, dove i pazienti prenotano (vedi LEGGIMI.md) -->
+          <a class="btn btn--light btn--xl btn--pulse" id="prenota-qui" href="https://www.miodottore.it/profilo/anna-tortora2" target="_blank" rel="noopener">
+            Prenota qui
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+          <p class="cta__note">La pagina di MioDottore si apre in una nuova scheda.</p>
+        </div>
+
+        <!-- DA PERSONALIZZARE: numero di telefono -->
+        <p class="booking__help reveal">Preferisci telefonare o devi spostare una visita? Chiama lo studio al <a href="tel:+390000000000">000 000 0000</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= PIÈ DI PAGINA ================= -->
+  <!-- DA PERSONALIZZARE: contatti, orari, dati fiscali. Gli orari devono coincidere
+       con quelli impostati nell'agenda di MioDottore. -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img src="img/logo-bianco.png" alt="" width="452" height="446">
+        <div>
+          <p class="footer__name">Studio Medico</p>
+          <p class="footer__sub">Dott.ssa Anna Tortora · Internista</p>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h2 class="footer__title">Contatti</h2>
+        <ul>
+          <li>Via Esempio 1, 00000 Città</li>
+          <li><a href="tel:+390000000000">000 000 0000</a></li>
+          <li><a href="mailto:info@esempio.it">info@esempio.it</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2 class="footer__title">Orari</h2>
+        <ul>
+          <li>Lunedì – Venerdì</li>
+          <li>9:00 – 13:00 · 15:00 – 19:00</li>
+          <li>Sabato e domenica chiuso</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__legal">
+      <p>P.IVA 00000000000 · Iscrizione all'Ordine dei Medici di Città n. 0000</p>
+      <p>© <span id="anno">2026</span> Studio Medico · <a href="#privacy" data-open-privacy>Privacy</a></p>
+    </div>
+  </footer>
+
+  <!-- INFORMATIVA PRIVACY: si apre dal link "Privacy" e dall'indirizzo del sito seguito da #privacy
+       (es. https://www.tuosito.it/#privacy).
+       DA PERSONALIZZARE con il testo definitivo, meglio se redatto o verificato da un professionista. -->
+  <dialog class="dialog" id="privacy" aria-labelledby="titolo-privacy">
+    <div class="dialog__body">
+      <h2 class="dialog__title" id="titolo-privacy">Informativa sulla privacy</h2>
+      <p class="placeholder-tag">Testo provvisorio</p>
+      <p>Qui andrà l'informativa sul trattamento dei dati personali ai sensi del Regolamento UE 2016/679 (GDPR): chi è il titolare del trattamento, quali dati vengono trattati, per quali finalità, per quanto tempo e come esercitare i propri diritti. Il sito non raccoglie dati con moduli: le prenotazioni online avvengono sulla piattaforma MioDottore, secondo la sua informativa.</p>
+      <button class="btn btn--primary" type="button" data-close-privacy>Chiudi</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

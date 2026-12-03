@@ -1,0 +1,9 @@
+Caratteri usati dal sito
+
+DM Sans e Playfair Display sono caratteri liberi, distribuiti con la licenza
+SIL Open Font License 1.1 (https://openfontlicense.org): si possono usare,
+ospitare sul proprio sito e ridistribuire liberamente, ma non vendere da soli.
+
+Fonte: Google Fonts
+- DM Sans: https://fonts.google.com/specimen/DM+Sans
+- Playfair Display: https://fonts.google.com/specimen/Playfair+Display

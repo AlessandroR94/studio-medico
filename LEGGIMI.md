@@ -1,0 +1,76 @@
+# Sito dello studio medico – istruzioni
+
+## Cosa c'è nella cartella
+
+| File | A cosa serve |
+|---|---|
+| `index.html` | La pagina del sito (unica pagina con Chi sono, Prestazioni, Prenotazioni) |
+| `css/stile.css` | Colori, caratteri, impaginazione e animazioni |
+| `js/script.js` | Menu, animazioni, avviso del pulsante, finestra privacy |
+| `img/` | Logo (scuro e bianco), foto della dottoressa, icone per il telefono, immagine per WhatsApp/Facebook, originali di logo e foto |
+| `fonts/` | I caratteri del sito (DM Sans e Playfair Display), caricati dal sito stesso e non da Google |
+| `manifest.webmanifest` | Icona quando il sito viene aggiunto alla schermata Home del telefono |
+| `google-apps-script/` | Il vecchio sistema di prenotazione con Google Moduli: **non è più usato**, perché ora si prenota su MioDottore. È rimasto solo come riserva e si può cancellare |
+
+Per vedere il sito sul computer basta fare doppio clic su `index.html`.
+
+---
+
+## 1. Personalizzare i testi
+
+Apri `index.html` con un editor di testo (anche Blocco note) e cerca **`DA PERSONALIZZARE`**: in quei punti ci sono i testi provvisori da sostituire (nome dello studio, presentazione, prestazioni, contatti, orari, partita IVA, informativa privacy). Nome e specializzazione della dottoressa sono già inseriti.
+
+- **Foto della dottoressa**: nel riquadro di "Chi sono" c'è `img/foto-dottoressa.jpg`, un ritaglio verticale e alleggerito della foto originale. Per cambiarla basta sostituire quel file con un'altra foto verticale (proporzioni 4:5, per esempio 720×900 pixel).
+- **Prestazioni**: ogni scheda è un blocco `<li>…</li>`. Per aggiungerne una, copia un blocco intero; per toglierne una, cancellalo.
+- **Informativa privacy**: il testo si apre dal link "Privacy" in fondo alla pagina. Conviene farlo scrivere o controllare da un professionista.
+- **Orari nel piè di pagina**: devono coincidere con quelli dell'agenda di MioDottore.
+
+---
+
+## 2. Collegare il pulsante "Prenota qui" a MioDottore
+
+Il pulsante **Prenota qui** apre la pagina della dottoressa su MioDottore, dove il paziente sceglie giorno e orario e prenota. Agenda, conferme, promemoria, spostamenti e annullamenti sono gestiti da MioDottore.
+
+### A. Controlla che su MioDottore si possa prenotare online
+
+1. Vai su <https://www.miodottore.it>, premi **Login** in alto e accedi con l'email e la password del profilo della dottoressa.
+2. Nel menu a sinistra apri **Il mio profilo** e controlla che indirizzo dello studio, prestazioni e prezzi siano giusti.
+3. Nell'agenda di MioDottore imposta i giorni e gli orari in cui accetti prenotazioni online: sono quelli che vedranno i pazienti.
+4. Premi **Profilo pubblico** per vedere la pagina come la vede un paziente: deve comparire il calendario con gli orari prenotabili.
+
+Se il calendario non compare, la prenotazione online non è attiva. Secondo i materiali di MioDottore l'agenda online prenotabile fa parte dei piani a pagamento (per esempio Premium): in quel caso conviene chiedere all'assistenza di MioDottore come attivarla.
+
+### B. Copia il link
+
+Mentre sei sul **Profilo pubblico**, copia l'indirizzo dalla barra del browser. Di solito ha questa forma:
+
+`https://www.miodottore.it/nome-cognome/specializzazione/citta`
+
+Per controllarlo, aprilo in una finestra in incognito (dove non sei collegato): deve comparire il profilo con il calendario degli orari.
+
+### C. Il link nel sito
+
+Il pulsante usa già il profilo pubblico della dottoressa: <https://www.miodottore.it/profilo/anna-tortora2>.
+
+Se un giorno l'indirizzo cambiasse, apri `index.html`, cerca `miodottore.it` e sostituisci il vecchio indirizzo con quello nuovo. Se il link venisse cancellato per errore, il pulsante mostrerebbe l'avviso "La prenotazione online non è ancora collegata" invece di una pagina di errore.
+
+> Sul telefono MioDottore può mostrare prima un invito a scaricare la sua app: il paziente può premere "Continua sul browser" e prenotare comunque dalla pagina.
+
+> **Pulsante ufficiale di MioDottore (facoltativo).** MioDottore offre anche un "pulsante di prenotazione" da installare sui siti esterni, compreso in alcuni piani. Se ve ne fornisce il codice, si può usare al posto del semplice link.
+
+---
+
+## 3. Cose da sapere
+
+- **Orari**: quelli scritti nel piè di pagina del sito vanno tenuti allineati con l'agenda di MioDottore.
+- **Caratteri del sito**: sono nella cartella `fonts` e vengono caricati dal sito stesso, quindi i visitatori non contattano i server di Google. Sono gratuiti, con licenza SIL Open Font License (vedi `fonts/LICENZA.txt`).
+- **Privacy**: il sito non raccoglie dati con moduli e non usa cookie; le prenotazioni avvengono su MioDottore, secondo la sua informativa. Un'informativa sul sito resta comunque consigliata.
+
+## 4. Mettere il sito online
+
+Carica su un servizio di hosting (per esempio quello del dominio, Netlify o GitHub Pages) il contenuto della cartella **tranne**:
+
+- la cartella `google-apps-script` e questo file, che online non servono;
+- la foto originale `img/foto dottoressa.jpeg`: sull'attestato appeso a sinistra si leggono dati personali, mentre il sito usa solo il ritaglio senza l'attestato.
+
+Poi, in `index.html`, sostituisci `img/anteprima-social.png` nel tag `og:image` con l'indirizzo completo dell'immagine (es. `https://www.tuosito.it/img/anteprima-social.png`), così l'anteprima su WhatsApp funziona.

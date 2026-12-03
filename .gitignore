@@ -1,0 +1,11 @@
+# Foto originale: sull'attestato appeso alla parete si leggono dati personali.
+# Il sito usa solo il ritaglio img/foto-dottoressa.jpg
+img/foto dottoressa.jpeg
+
+# Vecchio sistema di prenotazione con Google Moduli, non più usato
+google-apps-script/
+
+# File di sistema
+Thumbs.db
+desktop.ini
+.DS_Store
