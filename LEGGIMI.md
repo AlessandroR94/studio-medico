@@ -18,10 +18,10 @@ Per vedere il sito sul computer basta fare doppio clic su `index.html`.
 
 ## 1. Personalizzare i testi
 
-Apri `index.html` con un editor di testo (anche Blocco note) e cerca **`DA PERSONALIZZARE`**: in quei punti ci sono i testi provvisori da sostituire (nome dello studio, presentazione, prestazioni, contatti, orari, partita IVA, informativa privacy). Nome e specializzazione della dottoressa sono già inseriti.
+Apri `index.html` con un editor di testo (anche Blocco note) e cerca **`DA PERSONALIZZARE`**: in quei punti ci sono i testi ancora provvisori (nome dello studio, orari, partita IVA e iscrizione all'Ordine, informativa privacy). Nome e specializzazione della dottoressa, prestazioni con i prezzi e contatti sono già quelli definitivi.
 
 - **Foto della dottoressa**: nel riquadro di "Chi sono" c'è `img/foto-dottoressa.jpg`, un ritaglio verticale e alleggerito della foto originale. Per cambiarla basta sostituire quel file con un'altra foto verticale (proporzioni 4:5, per esempio 720×900 pixel).
-- **Prestazioni**: ogni scheda è un blocco `<li>…</li>`. Per aggiungerne una, copia un blocco intero; per toglierne una, cancellalo.
+- **Prestazioni**: ogni scheda è un blocco `<li>…</li>` con icona, prezzo, nome e descrizione. Per aggiungerne una, copia un blocco intero e cambia i testi; per toglierne una, cancellalo. Se cambi un prezzo, aggiornalo anche su MioDottore.
 - **Informativa privacy**: il testo si apre dal link "Privacy" in fondo alla pagina. Conviene farlo scrivere o controllare da un professionista.
 - **Orari nel piè di pagina**: devono coincidere con quelli dell'agenda di MioDottore.
 

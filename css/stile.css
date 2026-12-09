@@ -301,9 +301,9 @@ a { color: var(--c-primary); text-underline-offset: 3px; }
   font-size: .74rem; font-weight: 700; letter-spacing: .04em;
 }
 
-/* ---------- Chi sono ---------- */
-.about { display: grid; gap: 48px; align-items: center; }
-.about__photo { position: relative; isolation: isolate; width: min(100%, 330px); justify-self: center; }
+/* ---------- Chi sono (foto e nome, centrati) ---------- */
+.about { display: grid; justify-items: center; gap: 44px; text-align: center; }
+.about__photo { position: relative; isolation: isolate; width: min(100% - 16px, 340px); }
 .about__photo::before {
   content: ""; position: absolute; inset: 16px -16px -16px 16px; z-index: -1;
   border: 1px solid var(--c-accent); border-radius: 28px; opacity: .5;
@@ -314,15 +314,9 @@ a { color: var(--c-primary); text-underline-offset: 3px; }
   background: radial-gradient(120% 90% at 25% 15%, #fff 0%, var(--c-primary-50) 50%, var(--c-primary-100) 100%);
   box-shadow: var(--shadow-md);
 }
-.about__placeholder { width: 44%; opacity: .16; }
 .about__img { width: 100%; height: 100%; object-fit: cover; }
-.about__caption {
-  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
-  padding: 5px 14px; border-radius: 999px;
-  background: rgba(255, 255, 255, .8); color: var(--c-muted); font-size: .8rem; white-space: nowrap;
-}
-.about__role { margin: -2px 0 18px; font-family: var(--font-serif); font-style: italic; font-size: 1.2rem; color: var(--c-primary); }
-.about__text p:not([class]) { max-width: 38rem; }
+.about__text .section__title { margin-bottom: 6px; }
+.about__role { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: 1.35rem; color: var(--c-primary); }
 
 /* ---------- Prestazioni ---------- */
 .cards { display: grid; gap: 16px; }
@@ -346,6 +340,13 @@ a { color: var(--c-primary); text-underline-offset: 3px; }
 .card__icon svg {
   width: 26px; height: 26px;
   fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.card__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.card__top .card__icon { margin-bottom: 0; }
+.card__price {
+  padding: 6px 14px; border-radius: 999px;
+  background: var(--c-primary-50); color: var(--c-primary-700);
+  font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; line-height: 1.2; white-space: nowrap;
 }
 .card__title { margin-bottom: 8px; font-family: var(--font-serif); font-size: 1.32rem; font-weight: 600; line-height: 1.25; }
 .card__text { margin: 0; color: var(--c-muted); font-size: .97rem; }
@@ -390,7 +391,7 @@ a { color: var(--c-primary); text-underline-offset: 3px; }
 .cta__text { max-width: 30rem; margin: 0 auto 30px; }
 .cta__note { margin: 16px 0 0; font-size: .85rem; color: rgba(255, 255, 255, .72); }
 .booking__help { margin: 28px 0 0; text-align: center; color: var(--c-muted); }
-.booking__help a { font-weight: 700; color: var(--c-primary-700); white-space: nowrap; }
+.booking__help a { font-weight: 700; color: var(--c-primary-700); overflow-wrap: anywhere; }
 
 /* ---------- Piè di pagina ---------- */
 .footer { padding: 60px 0 30px; background: var(--c-footer); color: rgba(255, 255, 255, .76); font-size: .95rem; }
@@ -406,6 +407,7 @@ a { color: var(--c-primary); text-underline-offset: 3px; }
   font-family: var(--font-sans); font-size: .76rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
 }
 .footer__col li + li { margin-top: 6px; }
+.footer__col a { overflow-wrap: anywhere; }
 .footer__legal {
   display: grid; gap: 6px; margin-top: 44px; padding-top: 22px;
   border-top: 1px solid rgba(255, 255, 255, .12);
@@ -496,8 +498,8 @@ a { color: var(--c-primary); text-underline-offset: 3px; }
   .hero__actions { margin-inline: 0; justify-content: flex-start; }
   .hero .eyebrow::after { display: none; }
 
-  .about { grid-template-columns: .82fr 1.18fr; gap: 80px; }
-  .about__photo { justify-self: start; }
+  .about__photo { width: 360px; }
+  .card { padding: 30px 30px 28px; }
 
   .steps { grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .step { grid-template-columns: 1fr; padding: 28px 26px; }
@@ -506,9 +508,7 @@ a { color: var(--c-primary); text-underline-offset: 3px; }
   .toast { bottom: 28px; }
 }
 
-@media (min-width: 1040px) {
-  .cards { grid-template-columns: repeat(4, 1fr); }
-}
+/* Le prestazioni restano su due colonne anche sui computer: i testi sono lunghi */
 
 /* Chi preferisce meno movimento (impostazione del telefono) */
 @media (prefers-reduced-motion: reduce) {

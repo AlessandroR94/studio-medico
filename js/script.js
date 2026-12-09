@@ -126,7 +126,7 @@
     prenota.addEventListener('click', function (ev) {
       if (!/^https:\/\//i.test(prenota.getAttribute('href') || '')) {
         ev.preventDefault();
-        showToast('La prenotazione online non è ancora collegata. Riprova più tardi o chiama lo studio.');
+        showToast('La prenotazione online non è ancora collegata. Riprova più tardi.');
       }
     });
   }
