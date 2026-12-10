@@ -18,7 +18,7 @@ Per vedere il sito sul computer basta fare doppio clic su `index.html`.
 
 ## 1. Personalizzare i testi
 
-Apri `index.html` con un editor di testo (anche Blocco note) e cerca **`DA PERSONALIZZARE`**: in quei punti ci sono i testi ancora provvisori (nome dello studio, orari, partita IVA e iscrizione all'Ordine, informativa privacy). Nome e specializzazione della dottoressa, prestazioni con i prezzi e contatti sono già quelli definitivi.
+Apri `index.html` con un editor di testo (anche Blocco note) e cerca **`DA PERSONALIZZARE`**: in quei punti ci sono i testi ancora provvisori (nome dello studio, informativa privacy). Nome e specializzazione della dottoressa, prestazioni con i prezzi, contatti e giorni di visita sono già quelli definitivi.
 
 - **Foto della dottoressa**: nel riquadro di "Chi sono" c'è `img/foto-dottoressa.jpg`, un ritaglio verticale e alleggerito della foto originale. Per cambiarla basta sostituire quel file con un'altra foto verticale (proporzioni 4:5, per esempio 720×900 pixel).
 - **Prestazioni**: ogni scheda è un blocco `<li>…</li>` con icona, prezzo, nome e descrizione. Per aggiungerne una, copia un blocco intero e cambia i testi; per toglierne una, cancellalo. Se cambi un prezzo, aggiornalo anche su MioDottore.
@@ -66,11 +66,13 @@ Se un giorno l'indirizzo cambiasse, apri `index.html`, cerca `miodottore.it` e s
 - **Caratteri del sito**: sono nella cartella `fonts` e vengono caricati dal sito stesso, quindi i visitatori non contattano i server di Google. Sono gratuiti, con licenza SIL Open Font License (vedi `fonts/LICENZA.txt`).
 - **Privacy**: il sito non raccoglie dati con moduli e non usa cookie; le prenotazioni avvengono su MioDottore, secondo la sua informativa. Un'informativa sul sito resta comunque consigliata.
 
-## 4. Mettere il sito online
+## 4. Il sito online (GitHub Pages)
 
-Carica su un servizio di hosting (per esempio quello del dominio, Netlify o GitHub Pages) il contenuto della cartella **tranne**:
+Il sito è pubblicato con GitHub Pages, dal repository `AlessandroR94/studio-medico`, all'indirizzo:
 
-- la cartella `google-apps-script` e questo file, che online non servono;
-- la foto originale `img/foto dottoressa.jpeg`: sull'attestato appeso a sinistra si leggono dati personali, mentre il sito usa solo il ritaglio senza l'attestato.
+<https://alessandror94.github.io/studio-medico/>
 
-Poi, in `index.html`, sostituisci `img/anteprima-social.png` nel tag `og:image` con l'indirizzo completo dell'immagine (es. `https://www.tuosito.it/img/anteprima-social.png`), così l'anteprima su WhatsApp funziona.
+- **Aggiornarlo**: dopo ogni modifica salvata con git, premi **Push origin** in GitHub Desktop. Entro un paio di minuti il sito online si aggiorna da solo.
+- **Cosa va online**: tutto il contenuto del repository. La foto originale `img/foto dottoressa.jpeg` (sull'attestato appeso a sinistra si leggono dati personali) e la cartella `google-apps-script` sono escluse dal file `.gitignore`, quindi non vengono mai caricate.
+- **Come è stato attivato** (una volta sola, su github.com): nel repository, *Settings → General → Danger Zone → Change repository visibility → Make public*; poi *Settings → Pages → Source: Deploy from a branch → Branch: main, cartella / (root) → Save*.
+- **Dominio personale** (es. www.nomedominio.it): si collega da *Settings → Pages → Custom domain*. In quel caso in `index.html` vanno aggiornati anche gli indirizzi `og:url` e `og:image`.

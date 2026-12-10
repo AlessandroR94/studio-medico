@@ -1,5 +1,7 @@
 /* ==========================================================
    STUDIO MEDICO – interazioni della pagina
+   Creato da Alessandro Rizzoli
+   © 2026 Alessandro Rizzoli – Tutti i diritti riservati
    ========================================================== */
 (function () {
   'use strict';
