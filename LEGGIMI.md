@@ -70,14 +70,16 @@ Se un giorno l'indirizzo cambiasse, apri `index.html`, cerca `miodottore.it` e s
 
 Il sito è pubblicato con GitHub Pages, dal repository `AlessandroR94/studio-medico`, all'indirizzo:
 
-<https://alessandror94.github.io/studio-medico/>
+<https://www.annatortorainternista.it/>
+
+Il dominio `annatortorainternista.it` è registrato su Aruba. Il file `CNAME` del repository dice a GitHub di usare questo dominio: non va cancellato.
 
 - **Aggiornarlo**: dopo ogni modifica salvata con git, premi **Push origin** in GitHub Desktop. Entro un paio di minuti il sito online si aggiorna da solo.
 - **Cosa va online**: tutto il contenuto del repository. La foto originale `img/foto dottoressa.jpeg` (sull'attestato appeso a sinistra si leggono dati personali) e la cartella `google-apps-script` sono escluse dal file `.gitignore`, quindi non vengono mai caricate.
 - **Come è stato attivato** (una volta sola, su github.com): nel repository, *Settings → General → Danger Zone → Change repository visibility → Make public*; poi *Settings → Pages → Source: Deploy from a branch → Branch: main, cartella / (root) → Save*.
 - **Attenzione**: se l'account GitHub ha già un dominio personale collegato al suo sito principale, GitHub sposta anche questo sito sotto quel dominio. Per questo il sito dello studio deve avere un dominio suo.
 
-### Collegare un dominio proprio (es. www.nomedominio.it)
+### Come si collega un dominio proprio (già fatto per annatortorainternista.it)
 
 1. **Compra il dominio** da un registrar (per esempio Aruba, Register.it o OVHcloud).
 2. **Imposta i DNS** nel pannello del registrar (su Aruba: *admin.aruba.it → Dominio → Gestione DNS e Name Server*), modificando o cancellando i record già presenti per il dominio e per `www`, che di solito puntano alla pagina predefinita del registrar. `@` indica il dominio senza `www`: su Aruba il campo *Host* va lasciato vuoto.
