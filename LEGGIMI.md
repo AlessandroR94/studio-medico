@@ -75,4 +75,23 @@ Il sito è pubblicato con GitHub Pages, dal repository `AlessandroR94/studio-med
 - **Aggiornarlo**: dopo ogni modifica salvata con git, premi **Push origin** in GitHub Desktop. Entro un paio di minuti il sito online si aggiorna da solo.
 - **Cosa va online**: tutto il contenuto del repository. La foto originale `img/foto dottoressa.jpeg` (sull'attestato appeso a sinistra si leggono dati personali) e la cartella `google-apps-script` sono escluse dal file `.gitignore`, quindi non vengono mai caricate.
 - **Come è stato attivato** (una volta sola, su github.com): nel repository, *Settings → General → Danger Zone → Change repository visibility → Make public*; poi *Settings → Pages → Source: Deploy from a branch → Branch: main, cartella / (root) → Save*.
-- **Dominio personale** (es. www.nomedominio.it): si collega da *Settings → Pages → Custom domain*. In quel caso in `index.html` vanno aggiornati anche gli indirizzi `og:url` e `og:image`.
+- **Attenzione**: se l'account GitHub ha già un dominio personale collegato al suo sito principale, GitHub sposta anche questo sito sotto quel dominio. Per questo il sito dello studio deve avere un dominio suo.
+
+### Collegare un dominio proprio (es. www.nomedominio.it)
+
+1. **Compra il dominio** da un registrar (per esempio Aruba, Register.it o OVHcloud).
+2. **Imposta i DNS** nel pannello del registrar (su Aruba: *admin.aruba.it → Dominio → Gestione DNS e Name Server*), modificando o cancellando i record già presenti per il dominio e per `www`, che di solito puntano alla pagina predefinita del registrar. `@` indica il dominio senza `www`: su Aruba il campo *Host* va lasciato vuoto.
+
+   | Tipo | Nome | Valore |
+   |---|---|---|
+   | CNAME | `www` | `alessandror94.github.io` |
+   | A | `@` | `185.199.108.153` |
+   | A | `@` | `185.199.109.153` |
+   | A | `@` | `185.199.110.153` |
+   | A | `@` | `185.199.111.153` |
+
+3. **Su GitHub**: repository `studio-medico` → *Settings → Pages → Custom domain*, scrivi `www.nomedominio.it` e premi *Save*. Quando compare il controllo DNS riuscito, spunta **Enforce HTTPS**: il certificato può richiedere da pochi minuti a 24 ore.
+4. GitHub aggiunge da solo al repository un file `CNAME`: in GitHub Desktop premi **Fetch origin** e poi **Pull origin**, così la copia sul PC resta allineata.
+5. In `index.html` aggiorna gli indirizzi `og:url` e `og:image` con il nuovo dominio.
+
+Consigliato: verifica il dominio anche nelle impostazioni dell'account GitHub (*foto del profilo → Settings → Pages → Add a domain*), così nessun altro può usarlo su GitHub.
