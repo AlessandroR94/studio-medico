@@ -34,6 +34,7 @@
 
   <script>document.documentElement.className = 'js';</script>
   <script src="js/script.js" defer></script>
+  <script src="js/consenso.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -259,21 +260,12 @@
     </div>
     <div class="container footer__legal">
       <p>Iscritta all'Ordine dei Medici di Salerno n. SA11209</p>
-      <p>© <span id="anno">2026</span> · Sito creato da Alessandro Rizzoli · <a href="#privacy" data-open-privacy>Privacy</a></p>
+      <!-- "Privacy e cookie" apre la pagina privacy.html.
+           "Preferenze cookie" resta nascosto e compare automaticamente solo se il sito usa cookie non tecnici (vedi js/consenso.js).
+           L'avviso sui cookie in basso è creato da js/consenso.js. -->
+      <p>© <span id="anno">2026</span> · Sito creato da Alessandro Rizzoli · <a href="privacy.html">Privacy e cookie</a><span data-preferenze-cookie hidden> · <a href="#preferenze-cookie">Preferenze cookie</a></span></p>
     </div>
   </footer>
-
-  <!-- INFORMATIVA PRIVACY: si apre dal link "Privacy" e dall'indirizzo del sito seguito da #privacy
-       (es. https://www.tuosito.it/#privacy).
-       DA PERSONALIZZARE con il testo definitivo, meglio se redatto o verificato da un professionista. -->
-  <dialog class="dialog" id="privacy" aria-labelledby="titolo-privacy">
-    <div class="dialog__body">
-      <h2 class="dialog__title" id="titolo-privacy">Informativa sulla privacy</h2>
-      <p class="placeholder-tag">Testo provvisorio</p>
-      <p>Qui andrà l'informativa sul trattamento dei dati personali ai sensi del Regolamento UE 2016/679 (GDPR): chi è il titolare del trattamento, quali dati vengono trattati, per quali finalità, per quanto tempo e come esercitare i propri diritti. Il sito non raccoglie dati con moduli: le prenotazioni online avvengono sulla piattaforma MioDottore, secondo la sua informativa.</p>
-      <button class="btn btn--primary" type="button" data-close-privacy>Chiudi</button>
-    </div>
-  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>

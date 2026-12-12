@@ -5,10 +5,12 @@
 | File | A cosa serve |
 |---|---|
 | `index.html` | La pagina del sito (unica pagina con Chi sono, Prestazioni, Prenotazioni) |
+| `privacy.html` | La pagina "Privacy e cookie" con l'informativa, collegata dal piè di pagina |
 | `css/stile.css` | Colori, caratteri, impaginazione e animazioni |
-| `js/script.js` | Menu, animazioni, avviso del pulsante, finestra privacy |
+| `js/script.js` | Menu, animazioni, avviso del pulsante |
+| `js/consenso.js` | Avviso sui cookie (oggi solo informativo, perché il sito non usa cookie) e banner per il consenso, pronto per quando servirà (vedi punto 4) |
 | `img/` | Logo (scuro e bianco), foto della dottoressa, icone per il telefono, immagine per WhatsApp/Facebook, originali di logo e foto |
-| `fonts/` | I caratteri del sito (DM Sans e Playfair Display), caricati dal sito stesso e non da Google |
+| `fonts/` | I caratteri del sito (DM Sans e Playfair Display), caricati dal sito stesso e non da Google, con il testo delle loro licenze |
 | `manifest.webmanifest` | Icona quando il sito viene aggiunto alla schermata Home del telefono |
 | `google-apps-script/` | Il vecchio sistema di prenotazione con Google Moduli: **non è più usato**, perché ora si prenota su MioDottore. È rimasto solo come riserva e si può cancellare |
 
@@ -18,11 +20,11 @@ Per vedere il sito sul computer basta fare doppio clic su `index.html`.
 
 ## 1. Personalizzare i testi
 
-Apri `index.html` con un editor di testo (anche Blocco note) e cerca **`DA PERSONALIZZARE`**: in quei punti ci sono i testi ancora provvisori (nome dello studio, informativa privacy). Nome e specializzazione della dottoressa, prestazioni con i prezzi, contatti e giorni di visita sono già quelli definitivi.
+Apri `index.html` con un editor di testo (anche Blocco note) e cerca **`DA PERSONALIZZARE`**: in quei punti ci sono i testi ancora provvisori (nome dello studio). Nome e specializzazione della dottoressa, prestazioni con i prezzi, contatti e giorni di visita sono già quelli definitivi. In `privacy.html` cerca invece **`DA CONFERMARE`**: c'è il periodo di conservazione delle email, da far confermare alla dottoressa.
 
 - **Foto della dottoressa**: nel riquadro di "Chi sono" c'è `img/foto-dottoressa.jpg`, un ritaglio verticale e alleggerito della foto originale. Per cambiarla basta sostituire quel file con un'altra foto verticale (proporzioni 4:5, per esempio 720×900 pixel).
 - **Prestazioni**: ogni scheda è un blocco `<li>…</li>` con icona, prezzo, nome e descrizione. Per aggiungerne una, copia un blocco intero e cambia i testi; per toglierne una, cancellalo. Se cambi un prezzo, aggiornalo anche su MioDottore.
-- **Informativa privacy**: il testo si apre dal link "Privacy" in fondo alla pagina. Conviene farlo scrivere o controllare da un professionista.
+- **Informativa privacy**: è nella pagina `privacy.html`, che si apre dal link "Privacy e cookie" in fondo al sito (i vecchi link che finiscono con `#privacy` portano lì). Il testo è scritto apposta per questo sito, non copiato da altri. Va aggiornato se il sito inizia a usare servizi nuovi (moduli, mappe, video, statistiche, un altro hosting o un altro indirizzo email): in quel caso cambia anche la data "Ultimo aggiornamento" in alto. Una verifica da parte di un professionista resta consigliata.
 - **Orari nel piè di pagina**: devono coincidere con quelli dell'agenda di MioDottore.
 
 ---
@@ -63,10 +65,38 @@ Se un giorno l'indirizzo cambiasse, apri `index.html`, cerca `miodottore.it` e s
 ## 3. Cose da sapere
 
 - **Orari**: quelli scritti nel piè di pagina del sito vanno tenuti allineati con l'agenda di MioDottore.
-- **Caratteri del sito**: sono nella cartella `fonts` e vengono caricati dal sito stesso, quindi i visitatori non contattano i server di Google. Sono gratuiti, con licenza SIL Open Font License (vedi `fonts/LICENZA.txt`).
-- **Privacy**: il sito non raccoglie dati con moduli e non usa cookie; le prenotazioni avvengono su MioDottore, secondo la sua informativa. Un'informativa sul sito resta comunque consigliata.
+- **Caratteri del sito**: sono nella cartella `fonts` e vengono caricati dal sito stesso, quindi i visitatori non contattano i server di Google. Sono gratuiti, con licenza SIL Open Font License: il testo completo delle licenze è in `fonts/OFL-DM-Sans.txt` e `fonts/OFL-Playfair-Display.txt` e deve restare accanto ai file dei caratteri. Se un giorno si aggiunge un carattere nuovo, va scaricato e messo nella cartella `fonts` allo stesso modo, mai collegato a `fonts.googleapis.com`.
+- **Privacy**: il sito non raccoglie dati con moduli e non usa cookie; le prenotazioni avvengono su MioDottore, secondo la sua informativa. L'informativa del sito è in `privacy.html`.
+- **Cookie**: oggi il sito non installa cookie né altri strumenti di tracciamento, quindi per legge non serve chiedere il consenso. Alla prima visita compare solo un avviso informativo, senza nulla da accettare. Il banner per il consenso è già pronto in `js/consenso.js` e si accende da solo appena una pagina contiene un contenuto che lo richiede. Vedi il punto 4.
 
-## 4. Il sito online (GitHub Pages)
+---
+
+## 4. Banner dei cookie
+
+Il banner (`js/consenso.js`) segue le Linee guida cookie del Garante privacy: la **X** chiude l'avviso senza dare il consenso e la scelta viene ricordata, **Rifiuta** e **Accetta tutti** hanno la stessa evidenza, **Personalizza** permette di scegliere servizio per servizio con le caselle vuote in partenza, la scelta vale 6 mesi e il link **Preferenze cookie** in fondo alla pagina permette di cambiarla.
+
+Oggi il sito non usa nulla che richieda il consenso, quindi al posto del banner compare solo un **avviso informativo** ("Niente cookie su questo sito"): si chiude con la X e non ricompare per 6 mesi, perché il browser ricorda la chiusura (un'informazione tecnica, già spiegata al punto 7 di `privacy.html`). Per toglierlo, in `js/consenso.js` metti `var MOSTRA_AVVISO_SENZA_COOKIE = false;` e cancella da `privacy.html` il paragrafo che parla dell'avviso.
+
+Se un giorno vuoi aggiungere, per esempio, la mappa di Google dello studio:
+
+1. Su Google Maps cerca l'indirizzo dello studio, premi **Condividi → Incorpora una mappa** e copia solo l'indirizzo che c'è dentro `src="..."`.
+2. In `index.html` inserisci la mappa così, con `data-src` al posto di `src`:
+
+   ```html
+   <iframe data-consenso="mappe" data-src="INDIRIZZO-COPIATO"
+           title="Mappa dello studio" height="400" loading="lazy" style="width:100%; border:0"
+           data-alternativa="https://www.google.com/maps/search/?api=1&query=Via+Salvatore+Calenda+101+Salerno"
+           data-alternativa-testo="Apri in Google Maps"></iframe>
+   ```
+
+3. In `js/consenso.js` scrivi la categoria nell'elenco: `var CATEGORIE_IN_USO = ['mappe'];`
+4. Aggiorna `privacy.html` (punto 7, "Cookie e strumenti di tracciamento", e la data in alto): va scritto che la mappa è un servizio di Google e si carica solo con il consenso.
+
+Finché il visitatore non accetta, al posto della mappa compare un riquadro con il pulsante "Attiva mappe" e il link per aprirla in Google Maps, e il sito non si collega a Google. Le categorie già previste sono `mappe`, `video` e `statistiche`; per un servizio diverso si aggiunge una voce in `CATEGORIE`, sempre in `js/consenso.js`.
+
+---
+
+## 5. Il sito online (GitHub Pages)
 
 Il sito è pubblicato con GitHub Pages, dal repository `AlessandroR94/studio-medico`, all'indirizzo:
 

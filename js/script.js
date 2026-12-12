@@ -134,38 +134,9 @@
   }
 
   /* ---------- Informativa privacy ---------- */
-  var dialog = document.getElementById('privacy');
-
-  function openPrivacy() {
-    if (!dialog) return;
-    if (typeof dialog.showModal === 'function') { if (!dialog.open) dialog.showModal(); }
-    else dialog.setAttribute('open', '');
-  }
-
-  function closePrivacy() {
-    if (!dialog) return;
-    if (typeof dialog.close === 'function') dialog.close();
-    else dialog.removeAttribute('open');
-  }
-
-  document.addEventListener('click', function (ev) {
-    var target = ev.target;
-    if (!target || !target.closest) return;
-    if (target.closest('[data-open-privacy]')) { ev.preventDefault(); openPrivacy(); return; }
-    if (target.closest('[data-close-privacy]')) closePrivacy();
-  });
-
-  if (dialog) {
-    // clic sullo sfondo scuro: chiude
-    dialog.addEventListener('click', function (ev) { if (ev.target === dialog) closePrivacy(); });
-    dialog.addEventListener('close', function () {
-      if (location.hash === '#privacy' && window.history && history.replaceState) {
-        history.replaceState(null, '', location.pathname + location.search);
-      }
-    });
-  }
-
-  // link diretto (es. dal modulo di prenotazione): https://www.tuosito.it/#privacy
-  if (location.hash === '#privacy') openPrivacy();
-  window.addEventListener('hashchange', function () { if (location.hash === '#privacy') openPrivacy(); });
+  // L'informativa ora è nella pagina privacy.html.
+  // I vecchi link all'indirizzo del sito seguito da #privacy portano lì.
+  function goToPrivacy() { location.replace('privacy.html'); }
+  if (location.hash === '#privacy') goToPrivacy();
+  window.addEventListener('hashchange', function () { if (location.hash === '#privacy') goToPrivacy(); });
 })();
